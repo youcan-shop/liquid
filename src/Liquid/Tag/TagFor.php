@@ -131,9 +131,7 @@ class TagFor extends AbstractBlock
      */
     public function render(Context $context)
     {
-        if (!isset($context->registers['for'])) {
-            $context->registers['for'] = [];
-        }
+        $context->registers['for'] ??= [];
 
         if ($this->type == 'digit') {
             return $this->renderDigit($context);
@@ -188,7 +186,7 @@ class TagFor extends AbstractBlock
             }
 
             $limit = (isset($this->attributes['limit'])) ? $context->get($this->attributes['limit']) : null;
-            $rangeEnd = $limit ? $limit : count($collection) - $offset;
+            $rangeEnd = $limit ?: count($collection) - $offset;
             $range = [$offset, $rangeEnd];
 
             $context->registers['for'][$this->name] = $rangeEnd + $offset;

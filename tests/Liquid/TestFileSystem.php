@@ -19,11 +19,7 @@ class TestFileSystem extends Virtual
     public static function fromArray($array)
     {
         return new static(function ($path) use ($array) {
-            if (isset($array[$path])) {
-                return $array[$path];
-            }
-
-            return '';
+            return $array[$path] ?? '';
         });
     }
 }

@@ -27,20 +27,13 @@ class Variable
     private $name;
 
     /**
-     * @var string The markup of the variable
-     */
-    private $markup;
-
-    /**
      * Constructor
      *
      * @param string $markup
      * @param int|null $templateLine
      */
-    public function __construct($markup, private ?int $templateLine = null)
+    public function __construct(private $markup, private ?int $templateLine = null)
     {
-        $this->markup = $markup;
-
         $filterSep = new Regexp('/' . Liquid::get('FILTER_SEPARATOR') . '\s*(.*)/ms');
         $syntaxParser = new Regexp('/(' . Liquid::get('QUOTED_FRAGMENT') . ')(.*)/ms');
         $filterParser = new Regexp('/(?:\s+|' . Liquid::get('QUOTED_FRAGMENT') . '|' . Liquid::get('ARGUMENT_SEPARATOR') . ')+/');
@@ -49,7 +42,7 @@ class Variable
         );
 
         $this->filters = [];
-        if ($syntaxParser->match($markup)) {
+        if ($syntaxParser->match($this->markup)) {
             $nameMarkup = $syntaxParser->matches[1];
             $this->name = $nameMarkup;
             $filterMarkup = $syntaxParser->matches[2];
@@ -63,7 +56,7 @@ class Variable
                         $filterName = $matches[0];
                         $filterArgsRegex->matchAll($filter);
                         $matches = Liquid::arrayFlatten($filterArgsRegex->matches[1]);
-                        $this->filters[] = $this->parseFilterExpressions($filterName, $matches);
+                        $this->filters[] = self::parseFilterExpressions($filterName, $matches);
                     }
                 }
             }
@@ -158,7 +151,7 @@ class Variable
     {
         $output = $context->get($this->name);
         foreach ($this->filters as $filter) {
-            list($filtername, $filterArgKeys) = $filter;
+            [$filtername, $filterArgKeys] = $filter;
 
             $filterArgValues = [];
             $keywordArgValues = [];

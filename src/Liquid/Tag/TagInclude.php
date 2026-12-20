@@ -78,7 +78,7 @@ class TagInclude extends AbstractTag
             throw new ParseException("Error in tag 'include' - Valid syntax: include '[template]' (with|for) [object|collection]");
         }
 
-        $unquoted = (strpos($regex->matches[1], '"') === false && strpos($regex->matches[1], "'") === false);
+        $unquoted = (!str_contains($regex->matches[1], '"') && !str_contains($regex->matches[1], "'"));
 
         $start = 1;
         $len = strlen($regex->matches[1]) - 2;
@@ -92,7 +92,7 @@ class TagInclude extends AbstractTag
 
         if (isset($regex->matches[1])) {
             $this->collection = (isset($regex->matches[3])) ? ($regex->matches[3] == "for") : null;
-            $this->variable = (isset($regex->matches[4])) ? $regex->matches[4] : null;
+            $this->variable = $regex->matches[4] ?? null;
         }
 
         $this->extractAttributes($markup);

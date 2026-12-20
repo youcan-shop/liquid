@@ -13,9 +13,9 @@ namespace YouCan\Liquid\Tag;
 
 use YouCan\Liquid\TestCase;
 
-class Stringable
+class Stringable implements \Stringable
 {
-    public function __toString()
+    public function __toString(): string
     {
         return "100";
     }

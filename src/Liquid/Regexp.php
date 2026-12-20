@@ -15,7 +15,7 @@ namespace YouCan\Liquid;
  * A support class for regular expressions and
  * non liquid specific support classes and functions.
  */
-class Regexp
+class Regexp implements \Stringable
 {
     /**
      * The matches from the last method called
@@ -39,7 +39,7 @@ class Regexp
      */
     public function __construct($pattern)
     {
-        $this->pattern = (substr($pattern, 0, 1) != '/')
+        $this->pattern = (!str_starts_with($pattern, '/'))
             ? '/' . $this->quote($pattern) . '/'
             : $pattern;
     }
@@ -126,7 +126,7 @@ class Regexp
      *
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         return $this->pattern;
     }

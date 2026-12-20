@@ -26,13 +26,13 @@ class AbstractBlock extends AbstractTag
      */
     protected static $trimWhitespace = false;
 
-    private ?string $whitespaceControl;
+    private ?string $whitespaceControl = null;
 
-    private ?Regexp $startRegexp;
-    private ?Regexp $tagRegexp;
-    private ?Regexp $variableStartRegexp;
+    private ?Regexp $startRegexp = null;
+    private ?Regexp $tagRegexp = null;
+    private ?Regexp $variableStartRegexp = null;
 
-    private ?Regexp $variableRegexp;
+    private ?Regexp $variableRegexp = null;
 
     /**
      * @var AbstractTag[]|Variable[]|string[]
@@ -52,8 +52,8 @@ class AbstractBlock extends AbstractTag
      *
      * @param array $tokens
      *
-     * @return void
      * @throws LiquidException
+     * @return void
      */
     public function parse(array &$tokens)
     {
@@ -219,8 +219,8 @@ class AbstractBlock extends AbstractTag
      * @param string $token
      * @param int|null $line
      *
-     * @return Variable
      * @throws \YouCan\Liquid\Exception\ParseException
+     * @return Variable
      */
     private function createVariable($token, ?int $line)
     {
@@ -239,8 +239,8 @@ class AbstractBlock extends AbstractTag
      * This method is called at the end of parsing, and will throw an error unless
      * this method is subclassed, like it is for Document
      *
-     * @return bool
      * @throws \YouCan\Liquid\Exception\ParseException
+     * @return bool
      */
     protected function assertMissingDelimitation()
     {
@@ -264,6 +264,7 @@ class AbstractBlock extends AbstractTag
      *
      * @param array $list
      * @param Context $context
+     * @param mixed $value
      *
      * @return string
      */
@@ -274,7 +275,7 @@ class AbstractBlock extends AbstractTag
         }
 
         if (is_array($value)) {
-            return htmlspecialchars(implode(array_map(fn($v) => self::output($v), Liquid::arrayFlatten($value))));
+            return htmlspecialchars(implode('', array_map(fn($v) => self::output($v), Liquid::arrayFlatten($value))));
         }
 
         return match (true) {

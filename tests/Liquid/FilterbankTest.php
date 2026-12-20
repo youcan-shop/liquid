@@ -71,12 +71,9 @@ namespace YouCan\Liquid {
 
     class Invokable implements InvokableFilter
     {
-        private Template $template;
-
-        public function __construct(Template $template)
-        {
-            $this->template = $template;
-        }
+        public function __construct(
+            private Template $template,
+        ) {}
 
         public function __invoke(...$args): string
         {
