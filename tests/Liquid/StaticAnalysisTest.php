@@ -27,7 +27,7 @@ class StaticAnalysisTest extends TestCase
         foreach ($files as $class => $filename) {
             $path = str_replace(getcwd(), '.', $filename);
 
-            if (strpos($path, './vendor/') === 0) {
+            if (str_starts_with($path, './vendor/')) {
                 continue;
             }
 
@@ -91,7 +91,7 @@ class StaticAnalysisTest extends TestCase
         $this->assertNotEmpty($code);
 
         $linesWithConstruct = array_filter($code, function ($line) {
-            return strpos($line, 'parent::__construct') !== false;
+            return str_contains($line, 'parent::__construct');
         });
 
         $this->assertNotEmpty(

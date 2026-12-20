@@ -28,7 +28,7 @@ class Document extends AbstractBlock
     public function __construct(
         Template $template,
         array &$tokens,
-        ?FileSystem $fileSystem = null
+        ?FileSystem $fileSystem = null,
     ) {
         $line = 1;
         $lines = [];

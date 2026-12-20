@@ -11,18 +11,15 @@
 
 namespace YouCan\Liquid;
 
-class ObjectWithToString
+class ObjectWithToString implements \Stringable
 {
-    private $string = '';
+    public function __construct(
+        private $string,
+    ) {}
 
-    public function __construct($string)
+    public function __toString(): string
     {
-        $this->string = $string;
-    }
-
-    public function __toString()
-    {
-        return $this->string;
+        return (string) $this->string;
     }
 }
 

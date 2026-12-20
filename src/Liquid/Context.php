@@ -51,11 +51,8 @@ class Context
 
     private ?array $isolated = null;
 
-    private Template $template;
-
-    public function __construct(Template $template, array $assigns = [], array $registers = [])
+    public function __construct(private Template $template, array $assigns = [], array $registers = [])
     {
-        $this->template = $template;
         $this->assigns = [$assigns];
         $this->registers = $registers;
         $this->filterbank = new Filterbank($this->template, $this);

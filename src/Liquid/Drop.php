@@ -32,7 +32,7 @@ namespace YouCan\Liquid;
  * Your drop can either implement the methods sans any parameters or implement the beforeMethod(name) method which is a
  * catch all.
  */
-abstract class Drop
+abstract class Drop implements \Stringable
 {
     /**
      * @var Context
@@ -100,7 +100,7 @@ abstract class Drop
     /**
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         return Liquid::shortName($this);
     }

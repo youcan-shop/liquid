@@ -35,7 +35,7 @@ class CentsDrop extends Drop
     }
 }
 
-class NoToLiquid
+class NoToLiquid implements \Stringable
 {
     public $answer = 42;
 
@@ -51,7 +51,7 @@ class NoToLiquid
         return 1;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return "forty two";
     }

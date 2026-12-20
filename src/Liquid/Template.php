@@ -68,7 +68,7 @@ class Template
             ? new Local($path)
             : null;
 
-        $this->setCache($cache);
+        static::setCache($cache);
     }
 
     /**
@@ -164,8 +164,8 @@ class Template
      *
      * @param string $templatePath
      *
-     * @return Template
      * @throws \YouCan\Liquid\Exception\MissingFilesystemException
+     * @return Template
      */
     public function parseFile($templatePath)
     {

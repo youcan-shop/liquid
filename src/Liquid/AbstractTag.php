@@ -55,7 +55,7 @@ abstract class AbstractTag
         Template $template,
         string $markup,
         array &$tokens,
-        ?FileSystem $fileSystem = null
+        ?FileSystem $fileSystem = null,
     ) {
         $this->template = $template;
         $this->markup = $markup;
@@ -114,6 +114,6 @@ abstract class AbstractTag
      */
     protected function name()
     {
-        return strtolower(get_class($this));
+        return strtolower(static::class);
     }
 }

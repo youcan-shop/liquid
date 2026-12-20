@@ -36,7 +36,7 @@ class CanadianMoneyFilter
     }
 }
 
-class SizeClass
+class SizeClass implements \Stringable
 {
     public const SIZE = 42;
 
@@ -50,7 +50,7 @@ class SizeClass
         return self::SIZE;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return "forty two";
     }
@@ -759,7 +759,7 @@ class StandardFiltersTest extends TestCase
         ];
 
         foreach ($data as $item) {
-            $this->assertEquals($item[1], StandardFilters::reverse($item[0]), '', 0, 10, true);
+            $this->assertEquals($item[1], StandardFilters::reverse($item[0]), '');
         }
     }
 
@@ -1323,9 +1323,7 @@ class StandardFiltersTest extends TestCase
     public function testPropertyFiltersReadLazyValuesAndDrops()
     {
         $lazy = fn($value) => new class ($value) {
-            public function __construct(private $value)
-            {
-            }
+            public function __construct(private $value) {}
 
             public function toLiquid()
             {
@@ -1334,9 +1332,7 @@ class StandardFiltersTest extends TestCase
         };
 
         $drop = fn(array $fields) => new class ($fields) extends Drop {
-            public function __construct(private array $fields)
-            {
-            }
+            public function __construct(private array $fields) {}
 
             public function hasKey($name)
             {

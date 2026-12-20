@@ -102,7 +102,7 @@ class Local implements FileSystem
             throw new NotFoundException("File not found: $fullPath");
         }
 
-        if (strpos($realFullPath, $this->root) !== 0) {
+        if (!str_starts_with($realFullPath, $this->root)) {
             throw new NotFoundException("Illegal template full path: {$realFullPath} not under {$this->root}");
         }
 

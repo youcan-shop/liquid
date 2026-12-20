@@ -104,7 +104,7 @@ class Filterbank
 
         // If the passed filter was an object, store the object for future reference.
         $filter->context = $this->context;
-        $className = get_class($filter);
+        $className = $filter::class;
         $this->filters[$className] = $filter;
 
         // Then register all public static and not methods as filters

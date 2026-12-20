@@ -153,6 +153,7 @@ class Liquid
      * Flatten a multidimensional array into a single array. Does not maintain keys.
      *
      * @param array $array
+     * @param mixed $value
      *
      * @return array
      */
@@ -182,7 +183,7 @@ class Liquid
 
     public static function shortName(object $object): string
     {
-        return substr(strrchr('\\' . get_class($object), '\\'), 1);
+        return substr(strrchr('\\' . $object::class, '\\'), 1);
     }
 
     public static function arrayFlatten($array)

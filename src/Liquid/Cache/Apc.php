@@ -35,7 +35,7 @@ class Apc extends Cache
         parent::__construct($options);
 
         if (!function_exists('apcu_fetch') || !apcu_enabled()) {
-            throw new LiquidException(get_class($this) . ' requires the PHP apcu extension to be loaded and enabled.');
+            throw new LiquidException(static::class . ' requires the PHP apcu extension to be loaded and enabled.');
         }
     }
 

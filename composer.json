@@ -23,10 +23,14 @@
         "ergebnis/composer-normalize": ">=2.8",
         "friendsofphp/php-cs-fixer": "^3.94",
         "php-coveralls/php-coveralls": "^2.2",
-        "phpunit/phpunit": "^9.2.6"
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^9.2.6",
+        "rector/rector": "^2.9"
     },
     "scripts": {
-        "test": "vendor/bin/phpunit --testdox"
+        "test": "vendor/bin/phpunit --testdox",
+        "stan": "vendor/bin/phpstan analyse",
+        "rector": "vendor/bin/rector --dry-run"
     },
     "config": {
         "sort-packages": true,
