@@ -76,7 +76,7 @@ class StandardFilters
             $input = date('Y-m-d H:i:s', $input);
         }
 
-        $dateTime = new \DateTime($input);
+        $dateTime = new \DateTime($input ?? '');
         if (!$dateTime) {
             return "";
         }
@@ -719,7 +719,7 @@ class StandardFilters
         }
 
         // only plain values and stringable objects left at this point
-        return strlen($input);
+        return strlen($input ?? '');
     }
 
 
@@ -816,7 +816,7 @@ class StandardFilters
      */
     public static function strip($input)
     {
-        return trim($input);
+        return trim($input ?? '');
     }
 
 
