@@ -1,0 +1,181 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$context$#'
+			identifier: parameter.notFound
+			count: 1
+			path: src/Liquid/AbstractBlock.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$list$#'
+			identifier: parameter.notFound
+			count: 1
+			path: src/Liquid/AbstractBlock.php
+
+		-
+			message: '#^Method YouCan\\Liquid\\Cache\\File\:\:flush\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: src/Liquid/Cache/File.php
+
+		-
+			message: '#^Binary operation "\+" between int\<0, max\> and non\-falsy\-string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: src/Liquid/Context.php
+
+		-
+			message: '#^Call to function is_object\(\) with object will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Liquid/Context.php
+
+		-
+			message: '#^Method YouCan\\Liquid\\Context\:\:pop\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: src/Liquid/Context.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(string\)\: Unexpected token "\\n     \* ", expected variable at offset 50 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Liquid/Context.php
+
+		-
+			message: '#^PHPDoc tag @return with type bool is incompatible with native type int\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/Liquid/Context.php
+
+		-
+			message: '#^Call to function is_null\(\) with null will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: src/Liquid/Decision.php
+
+		-
+			message: '#^Method YouCan\\Liquid\\Decision\:\:stringValue\(\) should return string but returns array\<mixed, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Liquid/Decision.php
+
+		-
+			message: '#^Method YouCan\\Liquid\\Document\:\:assertMissingDelimitation\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: src/Liquid/Document.php
+
+		-
+			message: '#^Method YouCan\\Liquid\\Liquid\:\:get\(\) should return string but returns null\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Liquid/Liquid.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(array;\)\: Unexpected token ";", expected TOKEN_HORIZONTAL_WS at offset 75 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Liquid/Regexp.php
+
+		-
+			message: '#^Method YouCan\\Liquid\\StandardFilters\:\:map\(\) should return string but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Liquid/StandardFilters.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: src/Liquid/StandardFilters.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: src/Liquid/StandardFilters.php
+
+		-
+			message: '#^Cannot call method render\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Liquid/Tag/TagAssign.php
+
+		-
+			message: '#^Property YouCan\\Liquid\\Tag\\TagAssign\:\:\$from \(string\) does not accept YouCan\\Liquid\\Variable\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Liquid/Tag/TagAssign.php
+
+		-
+			message: '#^Property YouCan\\Liquid\\Tag\\TagBlock\:\:\$block is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: src/Liquid/Tag/TagBlock.php
+
+		-
+			message: '#^PHPDoc type mixed of property YouCan\\Liquid\\Tag\\TagCase\:\:\$right is not covariant with PHPDoc type string of overridden property YouCan\\Liquid\\Decision\:\:\$right\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: src/Liquid/Tag/TagCase.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(array;\)\: Unexpected token ";", expected TOKEN_HORIZONTAL_WS at offset 116 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/Liquid/Tag/TagCycle.php
+
+		-
+			message: '#^PHPDoc tag @var above a method has no effect\.$#'
+			identifier: varTag.misplaced
+			count: 1
+			path: src/Liquid/Tag/TagCycle.php
+
+		-
+			message: '#^Return type \(int\) of method YouCan\\Liquid\\Tag\\TagDecrement\:\:render\(\) should be compatible with return type \(string\) of method YouCan\\Liquid\\AbstractTag\:\:render\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: src/Liquid/Tag/TagDecrement.php
+
+		-
+			message: '#^Parameter \#2 \$params \(array\) of method YouCan\\Liquid\\Tag\\TagIf\:\:unknownTag\(\) should be compatible with parameter \$params \(string\) of method YouCan\\Liquid\\AbstractBlock\:\:unknownTag\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: src/Liquid/Tag/TagIf.php
+
+		-
+			message: '#^Parameter \#2 \$params of method YouCan\\Liquid\\AbstractBlock\:\:unknownTag\(\) expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Liquid/Tag/TagIf.php
+
+		-
+			message: '#^Return type \(int\) of method YouCan\\Liquid\\Tag\\TagIncrement\:\:render\(\) should be compatible with return type \(string\) of method YouCan\\Liquid\\AbstractTag\:\:render\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: src/Liquid/Tag/TagIncrement.php
+
+		-
+			message: '#^Parameter \#1 \$key of method YouCan\\Liquid\\Context\:\:set\(\) expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Liquid/Tag/TagPaginate.php
+
+		-
+			message: '#^Parameter \#2 \$string of function explode expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Liquid/Tag/TagPaginate.php
+
+		-
+			message: '#^Part \$this\-\>collectionName \(array\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: src/Liquid/Tag/TagPaginate.php
+
+		-
+			message: '#^Static property YouCan\\Liquid\\Template\:\:\$cache \(YouCan\\Liquid\\Cache\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Liquid/Template.php
